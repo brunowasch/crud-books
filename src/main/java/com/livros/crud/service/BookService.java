@@ -1,0 +1,52 @@
+package com.livros.crud.service;
+
+import java.util.List;
+
+import com.livros.crud.dto.req.BookDTOReq;
+import com.livros.crud.dto.req.BookPatchDTOReq;
+import com.livros.crud.dto.res.BookDTORes;
+import com.livros.crud.model.BookModel;
+import com.livros.crud.repository.BookRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+@Service
+public class BookService {
+
+    @Autowired
+    private BookRepository bookRepository;
+
+    public List<BookDTORes> findAllBooks() {
+        List<BookModel> list = this.bookRepository.findAllBooks();
+        list.forEach(System.out::println);
+        return list.stream().map(BookDTORes::modelToDTO).toList();
+    }
+
+    public BookDTORes findById(Long id) {
+        BookModel bookModel = this.bookRepository.findById(id);
+        System.out.println(bookModel);
+        return BookDTORes.modelToDTO(bookModel);
+    }
+
+    public BookDTORes create(BookDTOReq bookDTOReq) {
+        BookModel bookModelRes = this.bookRepository.create(bookDTOReq.dtoToModel());
+        System.out.println(bookModelRes);
+        return BookDTORes.modelToDTO(bookModelRes);
+    }
+
+    public BookDTORes update(Long id, BookDTOReq bookDTOReq) {
+        BookModel bookModelRes = this.bookRepository.update(bookDTOReq.dtoToModel(id));
+        System.out.println(bookModelRes);
+        return BookDTORes.modelToDTO(bookModelRes);
+    }
+
+    public BookDTORes patch(Long id, BookPatchDTOReq bookPatchDTOReq) {
+        BookModel bookModelRes = this.bookRepository.patch(id, bookPatchDTOReq.title(), bookPatchDTOReq.publicationYear());
+        System.out.println(bookModelRes);
+        return BookDTORes.modelToDTO(bookModelRes);
+    }
+
+    public void delete(Long id) {
+        this.bookRepository.delete(id);
+    }
+}

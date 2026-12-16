@@ -1,13 +1,22 @@
 package com.livros.crud.model;
 
+import jakarta.persistence.*;
+import org.springframework.cglib.core.Local;
+
 import java.time.LocalDateTime;
 
+@Entity
 public class BookModel {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String title;
     private Integer publicationYear;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
+
+
+    public BookModel() {}
 
     public BookModel(Long id, String title, Integer publicationYear) {
         this.id = id;
@@ -50,7 +59,12 @@ public class BookModel {
         return updatedAt;
     }
 
-    public void setUpdatedAt(LocalDateTime updatedAt) {
+    @PreUpdate
+    public void setUpdatedAt() {
+        this.updatedAt = LocalDateTime.now();
+    }
+
+    public void setUpdatedAt (LocalDateTime updatedAt) {
         this.updatedAt = updatedAt;
     }
 
@@ -58,6 +72,10 @@ public class BookModel {
         return createdAt;
     }
 
+    @PrePersist
+    public void setCreatedAt() {
+        this.createdAt = LocalDateTime.now();
+    }
     public void setCreatedAt(LocalDateTime createdAt) {
         this.createdAt = createdAt;
     }
